@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewBag.Title = "ReportLostItem";
+    Layout = "~/Views/Shared/Common_Layout.cshtml";
+}
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Report Lost Item</title>
+</head>
+<body>
+    <div class="container-fluid">
+        <h1 class="text-center text-danger">@ViewBag.Result</h1>
+        <form action="/Home/ReportLostItem" method="post">
+            <h1 class="text-center bg-dark text-light">Report Lost Item</h1>
+            <hr />
+            <input type="text" class="form-control" name="ItemName" placeholder="Enter Item Name" /><br />
+            <textarea class="form-control" name="Description" placeholder="Enter Description of Lost Item"></textarea><br />
+            <textarea class="form-control" name="Location" placeholder="Enter Location where item Was Lost"></textarea><br />
+            <input type="text" class="form-control" name="Name" placeholder="Enter Student Name" /><br />
+            <input type="text" class="form-control" name="MobileNo" placeholder="Enter Student Mobile Number" /><br />
+            <center><input type="submit" value="REPORT" class="btn btn-lg btn-primary" /></center>
+        </form>
+    </div>
+</body>
+</html>
+

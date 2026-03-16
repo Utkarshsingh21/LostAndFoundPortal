@@ -1,0 +1,135 @@
+﻿@{
+    ViewBag.Title = "Update Status";
+    Layout = "~/Views/Shared/Admin_layout.cshtml";
+}
+
+@using ProjectL_F.Models
+@model LostItemMaster
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Update Lost Item Status</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form action="/Admin/UpdateStatus" method="post">
+
+                        <input type="hidden" name="ItemId" value="@Model.ItemId" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Item Name</label>
+                            <input type="text"
+                                   class="form-control"
+                                   name="ItemName"
+                                   value="@Model.ItemName" readonly/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+<textarea class="form-control"
+          name="Description" readonly>@Model.Description</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+<textarea class="form-control"
+          name="Location" readonly>@Model.Location</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Student Name</label>
+                            <input type="text"
+                                   class="form-control"
+                                   name="Name"
+                                   value="@Model.Name" readonly/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mobile Number</label>
+                            <input type="text"
+                                   class="form-control"
+                                   name="MobileNo"
+                                   value="@Model.MobileNo" readonly/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Is Item Found?</label>
+
+                            <select name="IsFound" class="form-select">
+
+                                <option value="false"
+                                        @(Model.IsFound == false ? "selected" : "")>
+                                    Not Found
+                                </option>
+
+                                <option value="true"
+                                        @(Model.IsFound == true ? "selected" : "")>
+                                    Found
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">Status</label>
+
+                            <select name="Status" class="form-select">
+
+                                <option value="Pending"
+                                        @(Model.Status == "Pending" ? "selected" : "")>
+                                    Pending
+                                </option>
+
+                                <option value="With_Admin"
+                                        @(Model.Status == "With_Admin" ? "selected" : "")>
+                                    With Admin
+                                </option>
+
+                                <option value="Lost"
+                                        @(Model.Status == "Lost" ? "selected" : "")>
+                                    Lost
+                                </option>
+
+                                <option value="Resolved"
+                                        @(Model.Status == "Resolved" ? "selected" : "")>
+                                    Resolved
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="text-center">
+
+                            <button type="submit" class="btn btn-success px-4">
+                                Update Status
+                            </button>
+
+                            <a href="/Admin/StatusControl"
+                               class="btn btn-secondary px-4">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

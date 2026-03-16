@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewBag.Title = "ManageNotification";
+    Layout = "~/Views/Shared/Admin_layout.cshtml";
+}
+
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Report Lost Item</title>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row m-2">
+            <div class="col-sm-2"></div>
+            <div class="col-sm-8 m-3">
+                <h3 class="text-danger">@ViewBag.Result</h3> 
+                <h1 class="text-center bg-warning">ADD NOTIFICATION</h1>
+                <hr />
+                <form action="/Admin/ManageNotification" method="post">
+                    <textarea class="form-control" name="Message" placeholder="Enter Notification Message"></textarea>
+
+                 <input type="submit" value="Notify" class="btn btn-primary w-100 mt-2"/>
+                </form>
+            </div>
+            <div class="col-sm-2"></div>
+        </div>
+    </div>
+</body>
+</html>
+

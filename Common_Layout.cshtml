@@ -1,0 +1,253 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+
+    <link href="~/content/Bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/content/Bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <title>Campus Lost & Found</title>
+
+    <style>
+
+        body {
+            background: #f8f9fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url('/images/campus.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 50px;
+                font-weight: bold;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #212529;
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-fluid p-0">
+
+        <!-- ================= NAVBAR ================= -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" href="#">
+                    🎒 Campus Lost & Found
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/ReportLostItem">Report Lost</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/AboutUs">AboutUs</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Gallery">Gallery</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="btn btn-warning ms-2" data-bs-toggle="modal" data-bs-target="#enquiryModal">
+                                Enquiry
+                            </button>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <div class="hero">
+
+            <div>
+
+                <h1>Lost Something on Campus?</h1>
+
+                <p>
+                    Report lost items or help someone by reporting found items.
+                </p>
+
+                <a href="/Home/ReportLostItem" class="btn btn-danger btn-lg mt-3">Report Now</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= ENQUIRY MODAL ================= -->
+
+        <div class="modal fade" id="enquiryModal">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">Enquiry</h5>
+
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+
+                    <div class="modal-body">
+
+                        <h5 class="text-success text-center">@ViewBag.Result</h5>
+
+                        <form action="/Home/Enquiry" method="post">
+
+                            <input type="text" class="form-control mb-2" name="Name" placeholder="Your Name" />
+
+                            <input type="email" class="form-control mb-2" name="Email" placeholder="Email" />
+
+                            <input type="text" class="form-control mb-2" name="MobileNo" placeholder="Mobile Number" />
+
+                            <input type="text" class="form-control mb-2" name="Subject" placeholder="Subject" />
+
+                            <textarea class="form-control mb-3" name="Message" placeholder="Your Message"></textarea>
+
+                            <input type="submit" class="btn btn-primary w-100" value="Submit Enquiry" />
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= MAIN BODY ================= -->
+
+        <div class="container mt-4">
+
+            @RenderBody()
+
+        </div>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="mt-5 pt-4 pb-3">
+
+            <div class="container">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <h5>Campus Lost & Found</h5>
+
+                        <p>
+                            Helping students recover lost belongings quickly and securely
+                            within the campus community.
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <h5>Quick Links</h5>
+
+                        <ul class="list-unstyled">
+
+                            <li><a href="/" class="text-light text-decoration-none">Home</a></li>
+
+                            <li><a href="/Home/ReportLost" class="text-light text-decoration-none">Report Lost</a></li>
+
+
+
+                            <li><a href="/Home/Gallery" class="text-light text-decoration-none">Gallery</a></li>
+                            <li><a href="/Home/DeveloperPage" class="text-light text-decoration-none">Devlopers Page</a></li>
+                            <li><a href="/Home/AdminLogin" class="text-light text-decoration-none">Admin</a></li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <h5>Contact</h5>
+
+                        <p>Email : campuslost@university.com</p>
+
+                        <p>Phone : +91 98765 43210</p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <p class="mb-0">© 2026 Campus Lost & Found Portal</p>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
